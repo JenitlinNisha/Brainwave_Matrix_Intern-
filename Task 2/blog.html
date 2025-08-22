@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyBlog - Your Blogging Platform</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4f8;
+      color: #2c3e50;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Nav */
+    nav {
+      background: linear-gradient(90deg, #4e54c8, #8f94fb);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgb(78 84 200 / 0.3);
+    }
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 1.5px;
+      user-select: none;
+    }
+    nav .menu a {
+      margin-left: 1.5rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.3s ease;
+    }
+    nav .menu a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #ffd700;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+    nav .menu a:hover,
+    nav .menu a.active {
+      color: #ffd700;
+    }
+    nav .menu a:hover::after,
+    nav .menu a.active::after {
+      width: 100%;
+    }
+
+    /* Container */
+    main {
+      flex: 1;
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    /* Section common */
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Home Posts */
+    .post-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgb(0 0 0 / 0.05);
+      padding: 1.8rem 2rem;
+      margin-bottom: 1.8rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgb(0 0 0 / 0.12);
+    }
+    .post-title {
+      font-size: 1.5rem;
+      color: #4e54c8;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    .post-content {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.7rem;
+      line-height: 1.5;
+    }
+    .post-meta {
+      font-size: 0.85rem;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* Forms */
+    form {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgb(0 0 0 / 0.05);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.2rem;
+      border-radius: 6px;
+      border: 1.5px solid #ddd;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: #4e54c8;
+      box-shadow: 0 0 5px #8f94fb;
+    }
+    form button {
+      background: #4e54c8;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+    form button:hover {
+      background: #3b40a4;
+    }
+
+    /* Hero style on Home */
+    #home h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #4e54c8;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: #bbb;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      user-select: none;
+      font-size: 0.9rem;
+      box-shadow: 0 -4px 15px rgb(78 84 200 / 0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav {
+        padding: 1rem;
+      }
+      nav .menu {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 0.5rem;
+      }
+      nav .menu a {
+        margin-left: 0;
+        font-size: 0.9rem;
+      }
+      main {
+        margin: 1.5rem 1rem 3rem;
+        padding: 0;
+      }
+      form {
+        width: 100%;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">MyBlog</div>
+    <div class="menu">
+      <a class="active" onclick="showSection('home', this)">Home</a>
+      <a onclick="showSection('create', this)">Create Post</a>
+      <a onclick="showSection('login', this)">Login</a>
+      <a onclick="showSection('register', this)">Register</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="active">
+      <h2>Recent Blog Posts</h2>
+      <div id="postsContainer"></div>
+    </section>
+
+    <!-- Create Post Section -->
+    <section id="create">
+      <h2>Create New Post</h2>
+      <form id="createPostForm" novalidate>
+        <input type="text" placeholder="Post Title" name="title" required minlength="3" />
+        <textarea placeholder="Write your post here..." name="content" rows="6" required minlength="10"></textarea>
+        <button type="submit">Publish</button>
+      </form>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login">
+      <h2>Login</h2>
+      <form id="loginForm" novalidate>
+        <input type="email" placeholder="Email" name="email" required />
+        <input type="password" placeholder="Password" name="password" required minlength="6" />
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- Register Section -->
+    <section id="register">
+      <h2>Register</h2>
+      <form id="registerForm" novalidate>
+        <input type="text" placeholder="Username" name="username" required minlength="3" />
+        <input type="email" placeholder="Email" name="email" required />
+        <input type="password" placeholder="Password" name="password" required minlength="6" />
+        <input type="password" placeholder="Confirm Password" name="confirmPassword" required minlength="6" />
+        <button type="submit">Register</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 MyBlog. All rights reserved.
+  </footer>
+
+  <script>
+    // Initial sample posts
+    let posts = [
+      {
+        title: "Welcome to MyBlog",
+        content: "This is your first post! Start sharing your ideas and stories.",
+        author: "Admin",
+        date: new Date().toLocaleDateString()
+      },
+      {
+        title: "How to Write a Great Post",
+        content: "Consistency and authenticity are key to building an audience. Write from the heart!",
+        author: "Jane Doe",
+        date: new Date(new Date().setDate(new Date().getDate()-2)).toLocaleDateString()
+      }
+    ];
+
+    const postsContainer = document.getElementById('postsContainer');
+
+    function renderPosts() {
+      postsContainer.innerHTML = '';
+      if (posts.length === 0) {
+        postsContainer.innerHTML = '<p style="text-align:center; color:#777;">No posts yet. Create your first post!</p>';
+        return;
+      }
+      posts.forEach(({title, content, author, date}) => {
+        const postCard = document.createElement('div');
+        postCard.classList.add('post-card');
+        postCard.innerHTML = `
+          <div class="post-title">${title}</div>
+          <div class="post-content">${content.length > 200 ? content.substring(0, 200) + "..." : content}</div>
+          <div class="post-meta">By ${author} • ${date}</div>
+        `;
+        postsContainer.appendChild(postCard);
+      });
+    }
+
+    renderPosts();
+
+    // Navigation & active link
+    function showSection(id, el) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('nav .menu a').forEach(link => link.classList.remove('active'));
+      if(el) el.classList.add('active');
+    }
+
+    // Handle Create Post Form Submission
+    const createForm = document.getElementById('createPostForm');
+    createForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const title = createForm.title.value.trim();
+      const content = createForm.content.value.trim();
+
+      if(title.length < 3) {
+        alert("Title must be at least 3 characters.");
+        return;
+      }
+      if(content.length < 10) {
+        alert("Content must be at least 10 characters.");
+        return;
+      }
+
+      // Add post to posts array
+      posts.unshift({
+        title,
+        content,
+        author: "You",
+        date: new Date().toLocaleDateString()
+      });
+
+      // Reset form
+      createForm.reset();
+
+      // Show home and re-render posts
+      showSection('home', document.querySelector('nav .menu a'));
+      renderPosts();
+    });
+
+    // Dummy login handler
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert("Login functionality is not implemented in this demo.");
+      e.target.reset();
+    });
+
+    // Register form handler with redirect to login
+    document.getElementById('registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const pwd = e.target.password.value;
+      const confirmPwd = e.target.confirmPassword.value;
+      if(pwd !== confirmPwd) {
+        alert("Passwords do not match!");
+        return;
+      }
+      alert("Registration successful! Please login now.");
+      e.target.reset();
+      // Switch to Login section and highlight Login nav link
+      showSection('login', document.querySelectorAll('nav .menu a')[2]);
+    });
+  </script>
+
+</body>
+</html>
